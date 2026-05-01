@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discut Med — La Médecine Pédiatrique à l'Ère Digitale</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'medical': {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            300: '#5eead4',
+                            400: '#2dd4bf',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                        },
+                        'navy': {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                        'display': ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .glass-dark {
+            background: rgba(6, 78, 59, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+        }
+        .glass-card-dark {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+        .gradient-hero {
+            background: linear-gradient(135deg, #134e4a 0%, #115e59 40%, #0c4a6e 100%);
+        }
+        .gradient-soft {
+            background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 50%, #f0f9ff 100%);
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        .animate-pulse-slow {
+            animation: pulse-slow 4s ease-in-out infinite;
+        }
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            z-index: 0;
+        }
+
+        /* Screenshot Carousel - Natural cover display */
+        .screenshot-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        .screenshot-wrapper img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            opacity: 0;
+            transform: scale(1.05);
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1;
+            display: block;
+        }
+        .screenshot-wrapper img.active {
+            opacity: 1;
+            transform: scale(1);
+            z-index: 10;
+        }
+
+        /* Screen dot animations - sync with screenshot carousel */
+        .screen-dot:nth-child(1) { animation: dotPulse 28s infinite; }
+        .screen-dot:nth-child(2) { animation: dotPulse 28s infinite 4s; }
+        .screen-dot:nth-child(3) { animation: dotPulse 28s infinite 8s; }
+        .screen-dot:nth-child(4) { animation: dotPulse 28s infinite 12s; }
+        .screen-dot:nth-child(5) { animation: dotPulse 28s infinite 16s; }
+        .screen-dot:nth-child(6) { animation: dotPulse 28s infinite 20s; }
+        .screen-dot:nth-child(7) { animation: dotPulse 28s infinite 24s; }
+
+        @keyframes dotPulse {
+            0%, 20% { background: rgba(255,255,255,0.9); transform: scale(1.3); box-shadow: 0 0 6px rgba(255,255,255,0.5); }
+            25%, 100% { background: rgba(255,255,255,0.25); transform: scale(1); box-shadow: none; }
+        }
+
+        /* Phone reflection effect */
+        .phone-reflection {
+            position: absolute;
+            bottom: -50px;
+            left: 50%;
+            transform: translateX(-50%) scaleY(-1);
+            width: 240px;
+            height: 100px;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.08), transparent);
+            filter: blur(15px);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 overflow-x-hidden">
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="index.html" class="flex items-center gap-3 group">
+                    <img src="logo.png" alt="Discut Med" class="h-9 w-auto object-contain group-hover:scale-105 transition-transform duration-300">
+                </a>
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#objectif" class="text-sm font-medium text-slate-600 hover:text-medical-600 transition-colors">Objectif</a>
+                    <a href="#piliers" class="text-sm font-medium text-slate-600 hover:text-medical-600 transition-colors">Piliers</a>
+                    <a href="#discussion" class="text-sm font-medium text-slate-600 hover:text-medical-600 transition-colors">Discussion</a>
+                    <a href="#ia" class="text-sm font-medium text-slate-600 hover:text-medical-600 transition-colors">IA Médical</a>
+                    <a href="#istudy" class="text-sm font-medium text-slate-600 hover:text-medical-600 transition-colors">I-Study</a>
+                    <a href="#securite" class="text-sm font-medium text-slate-600 hover:text-medical-600 transition-colors">Sécurité</a>
+                </nav>
+                <div class="flex items-center gap-4">
+                    <a href="contact.html" class="hidden sm:inline-flex items-center px-5 py-2.5 rounded-full bg-medical-600 text-white text-sm font-semibold hover:bg-medical-700 transition-all shadow-lg shadow-medical-200 hover:shadow-medical-300">
+                        Contact
+                    </a>
+                    <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg hover:bg-slate-100 transition-colors">
+                        <i class="fa-solid fa-bars text-slate-700 text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden glass border-t border-slate-200">
+            <div class="px-4 py-4 space-y-3">
+                <a href="#objectif" class="block px-4 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-medical-50 hover:text-medical-700">Objectif</a>
+                <a href="#piliers" class="block px-4 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-medical-50 hover:text-medical-700">Piliers</a>
+                <a href="#discussion" class="block px-4 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-medical-50 hover:text-medical-700">Discussion</a>
+                <a href="#ia" class="block px-4 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-medical-50 hover:text-medical-700">IA Médical</a>
+                <a href="#istudy" class="block px-4 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-medical-50 hover:text-medical-700">I-Study</a>
+                <a href="#securite" class="block px-4 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-medical-50 hover:text-medical-700">Sécurité</a>
+                <a href="contact.html" class="block px-4 py-2 rounded-lg text-sm font-semibold text-medical-700 bg-medical-50">Contactez-nous</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen gradient-hero flex items-center pt-20 overflow-hidden">
+        <!-- Decorative blobs -->
+        <div class="blob w-96 h-96 bg-medical-400 top-20 -left-20 animate-pulse-slow"></div>
+        <div class="blob w-80 h-80 bg-navy-400 bottom-20 right-10 animate-pulse-slow" style="animation-delay: 2s;"></div>
+        <div class="blob w-64 h-64 bg-white/10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="text-center lg:text-left scroll-reveal">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-white/90 text-sm font-medium mb-8 backdrop-blur-sm">
+                        <i class="fa-solid fa-baby text-medical-300"></i>
+                        La Médecine Pédiatrique à l'Ère Digitale
+                    </div>
+
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-3 mb-6">
+                        <span class="px-4 py-1.5 rounded-full bg-white/15 text-white text-sm font-medium backdrop-blur-sm border border-white/20">Connecter</span>
+                        <span class="text-white/40">•</span>
+                        <span class="px-4 py-1.5 rounded-full bg-white/15 text-white text-sm font-medium backdrop-blur-sm border border-white/20">Apprendre</span>
+                        <span class="text-white/40">•</span>
+                        <span class="px-4 py-1.5 rounded-full bg-white/15 text-white text-sm font-medium backdrop-blur-sm border border-white/20">Diagnostiquer</span>
+                        <span class="text-white/40">•</span>
+                        <span class="px-4 py-1.5 rounded-full bg-white/15 text-white text-sm font-medium backdrop-blur-sm border border-white/20">Soigner</span>
+                    </div>
+
+                    <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-white leading-tight mb-6">
+                        Votre assistant<br>
+                        <span class="text-medical-300">numérique</span> en pédiatrie
+                    </h1>
+
+                    <p class="text-lg sm:text-xl text-white/80 leading-relaxed mb-10 max-w-xl mx-auto lg:mx-0">
+                        Accédez à des outils cliniques pédiatriques performants, à une plateforme de formation médicale et à une communauté professionnelle — le tout dans une seule application.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#" class="inline-flex items-center justify-center gap-3 px-6 py-3.5 rounded-2xl bg-white text-slate-900 font-semibold hover:bg-slate-50 transition-all shadow-xl hover:shadow-2xl hover:-translate-y-0.5">
+                            <i class="fa-brands fa-apple text-2xl"></i>
+                            <div class="text-left">
+                                <div class="text-[10px] uppercase tracking-wider text-slate-500 font-medium">Download on the</div>
+                                <div class="text-sm font-bold -mt-0.5">App Store</div>
+                            </div>
+                        </a>
+                        <a href="#" class="inline-flex items-center justify-center gap-3 px-6 py-3.5 rounded-2xl bg-white/10 text-white font-semibold border border-white/20 hover:bg-white/20 transition-all backdrop-blur-sm hover:-translate-y-0.5">
+                            <i class="fa-brands fa-google-play text-2xl"></i>
+                            <div class="text-left">
+                                <div class="text-[10px] uppercase tracking-wider text-white/60 font-medium">Get it on</div>
+                                <div class="text-sm font-bold -mt-0.5">Google Play</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                                                                                                                                                <div class="relative hidden lg:flex justify-center scroll-reveal">
+                    <!-- Phone Frame with realistic depth -->
+                    <div class="relative w-[270px] h-[580px] animate-float">
+
+                        <!-- Outer metallic rim with realistic lighting -->
+                        <div class="absolute inset-0 rounded-[2.8rem] bg-gradient-to-br from-[#f0f0f0] via-[#b0b0b0] to-[#606060] p-[2px] shadow-[0_0_0_1px_rgba(255,255,255,0.25),0_30px_80px_rgba(0,0,0,0.4),0_0_60px_rgba(20,184,166,0.15),inset_0_1px_0_rgba(255,255,255,0.3)]">
+
+                            <!-- Inner dark bezel -->
+                            <div class="w-full h-full rounded-[2.7rem] bg-[#0d0d0d] p-[4px] overflow-hidden shadow-[inset_0_2px_10px_rgba(0,0,0,0.5)]">
+
+                                <!-- Screen with subtle inner shadow for depth -->
+                                <div class="w-full h-full rounded-[2.5rem] overflow-hidden relative bg-white shadow-[inset_0_0_20px_rgba(0,0,0,0.1)]">
+
+                                    <!-- Screenshots -->
+                                    <div class="screenshot-wrapper absolute inset-0">
+                                        <img src="loggin.jpeg" alt="Login" class="active">
+                                        <img src="home.jpeg" alt="Home">
+                                        <img src="1.jpeg" alt="Outils">
+                                        <img src="4.jpeg" alt="iStudy">
+                                        <img src="3.jpeg" alt="Vidéo Formation">
+                                        <img src="2.jpeg" alt="Fiches Techniques">
+                                        <img src="5.jpeg" alt="Assistant IA">
+                                    </div>
+
+                                    <!-- Subtle screen glare for realism -->
+                                    <div class="absolute inset-0 bg-gradient-to-br from-white/5 via-transparent to-transparent pointer-events-none z-20"></div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Realistic iPhone side buttons -->
+                        <div class="absolute top-[90px] -left-[2px] w-[2px] h-[28px] bg-gradient-to-b from-[#777] to-[#444] rounded-l-sm shadow-sm"></div>
+                        <div class="absolute top-[135px] -left-[2px] w-[2px] h-[42px] bg-gradient-to-b from-[#777] to-[#444] rounded-l-sm shadow-sm"></div>
+                        <div class="absolute top-[195px] -left-[2px] w-[2px] h-[42px] bg-gradient-to-b from-[#777] to-[#444] rounded-l-sm shadow-sm"></div>
+                        <div class="absolute top-[110px] -right-[2px] w-[2px] h-[52px] bg-gradient-to-b from-[#777] to-[#444] rounded-r-sm shadow-sm"></div>
+
+                        <!-- Soft reflection on surface -->
+                        <div class="absolute -bottom-8 left-1/2 -translate-x-1/2 w-[200px] h-[60px] bg-gradient-to-t from-transparent via-white/3 to-white/8 rounded-[50%] blur-2xl -z-10"></div>
+
+                        <!-- Ambient glow effects -->
+                        <div class="absolute -top-10 -right-10 w-32 h-32 bg-medical-400/15 rounded-full blur-3xl -z-10 animate-pulse-slow"></div>
+                        <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-navy-400/15 rounded-full blur-3xl -z-10 animate-pulse-slow" style="animation-delay: 2s;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom wave -->
+        <div class="absolute bottom-0 left-0 right-0">
+            <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0 120L60 105C120 90 240 60 360 45C480 30 600 30 720 37.5C840 45 960 60 1080 67.5C1200 75 1320 75 1380 75L1440 75V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z" fill="#f8fafc"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Section Notre Objectif -->
+    <section id="objectif" class="py-24 bg-slate-50 relative overflow-hidden">
+        <div class="blob w-72 h-72 bg-medical-200 -top-20 -right-20 opacity-30"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-reveal">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-medical-100 text-medical-700 text-sm font-semibold mb-4">Notre Mission</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-slate-900 mb-6">Notre Objectif</h2>
+                <p class="text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
+                    Notre objectif est simple : <span class="text-medical-600 font-semibold">améliorer la prise en charge des enfants</span> grâce à la technologie médicale.
+                </p>
+            </div>
+
+            <div class="glass-card rounded-3xl p-8 sm:p-12 max-w-4xl mx-auto scroll-reveal">
+                <div class="text-center mb-10">
+                    <div class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-navy-900 text-white text-sm font-semibold">
+                        <i class="fa-solid fa-users text-navy-300"></i>
+                        Une Plateforme Digitale Pour Les :
+                    </div>
+                </div>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="group text-center p-6 rounded-2xl bg-white/60 hover:bg-white transition-all hover:shadow-lg border border-slate-100">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-medical-100 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-user-doctor text-medical-600 text-xl"></i>
+                        </div>
+                        <h3 class="font-display font-semibold text-slate-800">Pédiatres</h3>
+                    </div>
+                    <div class="group text-center p-6 rounded-2xl bg-white/60 hover:bg-white transition-all hover:shadow-lg border border-slate-100">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-navy-100 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-stethoscope text-navy-600 text-xl"></i>
+                        </div>
+                        <h3 class="font-display font-semibold text-slate-800">Résidents en pédiatrie</h3>
+                    </div>
+                    <div class="group text-center p-6 rounded-2xl bg-white/60 hover:bg-white transition-all hover:shadow-lg border border-slate-100">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-medical-100 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-hospital text-medical-600 text-xl"></i>
+                        </div>
+                        <h3 class="font-display font-semibold text-slate-800">Internes</h3>
+                    </div>
+                    <div class="group text-center p-6 rounded-2xl bg-white/60 hover:bg-white transition-all hover:shadow-lg border border-slate-100">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-navy-100 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-graduation-cap text-navy-600 text-xl"></i>
+                        </div>
+                        <h3 class="font-display font-semibold text-slate-800">Étudiants en médecine</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Discut Med Combine (4 Piliers) -->
+    <section id="piliers" class="py-24 bg-white relative overflow-hidden">
+        <div class="blob w-96 h-96 bg-navy-100 bottom-0 left-0 opacity-40"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 scroll-reveal">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-navy-100 text-navy-700 text-sm font-semibold mb-4">Notre Écosystème</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-slate-900 mb-6">Discut Med Combine</h2>
+                <p class="text-lg text-slate-500 max-w-2xl mx-auto">Un écosystème numérique complet pour la pédiatrie moderne</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="group scroll-reveal" style="transition-delay: 0ms;">
+                    <div class="glass-card rounded-3xl p-8 h-full hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 border border-slate-100">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-medical-400 to-medical-600 flex items-center justify-center mb-6 shadow-lg shadow-medical-200 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-network-wired text-white text-2xl"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900 mb-3">Réseau médical collaboratif</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed">Connectez-vous avec vos confrères et collaborez en temps réel sur des cas cliniques complexes.</p>
+                    </div>
+                </div>
+
+                <div class="group scroll-reveal" style="transition-delay: 100ms;">
+                    <div class="glass-card rounded-3xl p-8 h-full hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 border border-slate-100">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-navy-400 to-navy-600 flex items-center justify-center mb-6 shadow-lg shadow-navy-200 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-graduation-cap text-white text-2xl"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900 mb-3">Plateforme de formation</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed">Accédez à des ressources pédagogiques de qualité pour votre formation médicale continue.</p>
+                    </div>
+                </div>
+
+                <div class="group scroll-reveal" style="transition-delay: 200ms;">
+                    <div class="glass-card rounded-3xl p-8 h-full hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 border border-slate-100">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-medical-500 to-medical-700 flex items-center justify-center mb-6 shadow-lg shadow-medical-200 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-kit-medical text-white text-2xl"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900 mb-3">Outils cliniques pédiatriques</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed">Des outils performants pour faciliter votre pratique quotidienne en pédiatrie.</p>
+                    </div>
+                </div>
+
+                <div class="group scroll-reveal" style="transition-delay: 300ms;">
+                    <div class="glass-card rounded-3xl p-8 h-full hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 border border-slate-100">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-navy-500 to-navy-700 flex items-center justify-center mb-6 shadow-lg shadow-navy-200 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-robot text-white text-2xl"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900 mb-3">Assistant IA médical</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed">Une intelligence artificielle entraînée pour vous assister dans vos décisions cliniques.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Discussion Clinique Pédiatrique -->
+    <section id="discussion" class="py-24 bg-gradient-to-b from-slate-50 to-white relative overflow-hidden">
+        <div class="blob w-80 h-80 bg-medical-100 top-20 right-0 opacity-50"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="scroll-reveal">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-medical-100 text-medical-700 text-sm font-semibold mb-6">
+                        <i class="fa-solid fa-comments text-medical-600"></i>
+                        Discussion Clinique Pédiatrique
+                    </div>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 mb-8 leading-tight">
+                        Partagez, discutez et progressez <span class="text-medical-600">ensemble</span>
+                    </h2>
+
+                    <div class="space-y-5">
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-white shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+                            <div class="w-12 h-12 rounded-xl bg-medical-100 flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-file-medical text-medical-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-slate-900">Partage de cas cliniques</h4>
+                                <p class="text-sm text-slate-500 mt-1">Échangez des cas réels avec la communauté médicale</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-white shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+                            <div class="w-12 h-12 rounded-xl bg-navy-100 flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-image text-navy-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-slate-900">Publication d'images médicales</h4>
+                                <p class="text-sm text-slate-500 mt-1">Partagez et consultez des imageries dans un cadre sécurisé</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-white shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+                            <div class="w-12 h-12 rounded-xl bg-medical-100 flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-user-doctor text-medical-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-slate-900">Avis de confrères</h4>
+                                <p class="text-sm text-slate-500 mt-1">Obtenez des secondes opinions de spécialistes qualifiés</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-white shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+                            <div class="w-12 h-12 rounded-xl bg-navy-100 flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-pills text-navy-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-slate-900">Discussions thérapeutiques</h4>
+                                <p class="text-sm text-slate-500 mt-1">Débattez des options de traitement avec vos pairs</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-white shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+                            <div class="w-12 h-12 rounded-xl bg-medical-100 flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-folder-open text-medical-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-slate-900">Archivage de cas pédagogiques</h4>
+                                <p class="text-sm text-slate-500 mt-1">Constituez une base de données pédagogique enrichissante</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative scroll-reveal">
+                    <div class="absolute inset-0 bg-gradient-to-br from-medical-200 to-navy-200 rounded-3xl transform rotate-3 opacity-50"></div>
+                    <div class="relative glass-card rounded-3xl p-8 border border-white/60">
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-3 p-4 rounded-2xl bg-medical-50 border border-medical-100">
+                                <div class="w-10 h-10 rounded-full bg-medical-200 flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-user text-medical-700 text-sm"></i>
+                                </div>
+                                <div>
+                                    <div class="flex items-center gap-2 mb-1">
+                                        <span class="font-semibold text-sm text-slate-800">Dr. Benali</span>
+                                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-medical-100 text-medical-700 font-medium">Pédiatre</span>
+                                    </div>
+                                    <p class="text-sm text-slate-600">Cas intéressant d'asthme sévère chez un enfant de 5 ans. Quel protocole suivez-vous ?</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3 p-4 rounded-2xl bg-navy-50 border border-navy-100 ml-8">
+                                <div class="w-10 h-10 rounded-full bg-navy-200 flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-user text-navy-700 text-sm"></i>
+                                </div>
+                                <div>
+                                    <div class="flex items-center gap-2 mb-1">
+                                        <span class="font-semibold text-sm text-slate-800">Dr. Hamidi</span>
+                                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-navy-100 text-navy-700 font-medium">Résident</span>
+                                    </div>
+                                    <p class="text-sm text-slate-600">Selon les recommandations de la SAP, je privilégie les corticoïdes inhalés...</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3 p-4 rounded-2xl bg-medical-50 border border-medical-100">
+                                <div class="w-10 h-10 rounded-full bg-medical-200 flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-user text-medical-700 text-sm"></i>
+                                </div>
+                                <div>
+                                    <div class="flex items-center gap-2 mb-1">
+                                        <span class="font-semibold text-sm text-slate-800">Dr. Mansour</span>
+                                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-medical-100 text-medical-700 font-medium">Pédiatre</span>
+                                    </div>
+                                    <p class="text-sm text-slate-600">Excellente réponse ! N'oubliez pas de vérifier l'allergie aux acariens.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 p-4 rounded-2xl bg-gradient-to-r from-medical-500 to-navy-500 text-white text-center">
+                            <div class="text-sm font-medium">Rejoignez la discussion</div>
+                            <div class="text-xs text-white/80 mt-1">+150 pédiatres actifs aujourd'hui</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Assistant IA Médical Pédiatrique -->
+    <section id="ia" class="py-24 bg-slate-900 relative overflow-hidden">
+        <div class="blob w-96 h-96 bg-medical-500/20 top-0 left-0"></div>
+        <div class="blob w-80 h-80 bg-navy-500/20 bottom-0 right-0"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="order-2 lg:order-1 relative scroll-reveal">
+                    <div class="glass-card-dark rounded-3xl p-8 border border-white/10">
+                        <div class="flex items-center gap-4 mb-8">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-medical-400 to-navy-400 flex items-center justify-center shadow-lg">
+                                <i class="fa-solid fa-robot text-white text-2xl"></i>
+                            </div>
+                            <div>
+                                <div class="text-white font-display font-bold text-lg">Assistant IA Médical</div>
+                                <div class="text-white/50 text-sm">Discut Med Intelligence</div>
+                            </div>
+                            <div class="ml-auto flex items-center gap-2 px-3 py-1 rounded-full bg-medical-500/20 border border-medical-500/30">
+                                <div class="w-2 h-2 rounded-full bg-medical-400 animate-pulse"></div>
+                                <span class="text-medical-300 text-xs font-medium">En ligne</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="flex gap-3">
+                                <div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-user text-white/60 text-xs"></i>
+                                </div>
+                                <div class="bg-white/5 rounded-2xl rounded-tl-sm px-4 py-3 max-w-[80%]">
+                                    <p class="text-white/80 text-sm">Quel est le protocole de prise en charge d'une déshydratation aiguë chez le nourrisson ?</p>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-3 justify-end">
+                                <div class="bg-gradient-to-r from-medical-600 to-medical-700 rounded-2xl rounded-tr-sm px-4 py-3 max-w-[85%]">
+                                    <p class="text-white text-sm leading-relaxed">Selon les recommandations de la Société Algérienne de Pédiatrie :</p>
+                                    <ul class="text-white/90 text-sm mt-2 space-y-1 list-disc list-inside">
+                                        <li>Évaluation du degré de déshydratation</li>
+                                        <li>Plan A, B ou C selon la sévérité</li>
+                                        <li>SRO en première intention</li>
+                                        <li>Surveillance du poids et des diurèses</li>
+                                    </ul>
+                                </div>
+                                <div class="w-8 h-8 rounded-full bg-gradient-to-br from-medical-400 to-navy-400 flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-robot text-white text-xs"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
+                            <i class="fa-solid fa-circle-notch text-white/30 animate-spin"></i>
+                            <span class="text-white/40 text-sm">L'IA est entraînée sur les protocoles algériens...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="order-1 lg:order-2 scroll-reveal">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 text-medical-300 text-sm font-semibold mb-6 border border-white/10">
+                        <i class="fa-solid fa-brain text-medical-400"></i>
+                        Intelligence Artificielle
+                    </div>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mb-8 leading-tight">
+                        Assistant IA Médical <span class="text-medical-400">Pédiatrique</span>
+                    </h2>
+
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-medical-500/20 border border-medical-500/30 flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-flag text-medical-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-white text-lg mb-1">Protocoles algériens</h4>
+                                <p class="text-slate-400 text-sm leading-relaxed">Entraîné sur les protocoles et les recommandations algériennes de la Société Algérienne de Pédiatrie.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-navy-500/20 border border-navy-500/30 flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-truck-medical text-navy-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-white text-lg mb-1">Protocoles d'urgence</h4>
+                                <p class="text-slate-400 text-sm leading-relaxed">Rappelez instantanément les protocoles d'urgence pédiatriques en situation critique.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-medical-500/20 border border-medical-500/30 flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-file-waveform text-medical-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-white text-lg mb-1">Synthèse clinique</h4>
+                                <p class="text-slate-400 text-sm leading-relaxed">Synthétisez les informations cliniques pour une prise de décision éclairée et rapide.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section I-STUDY -->
+    <section id="istudy" class="py-24 bg-gradient-to-b from-white to-slate-50 relative overflow-hidden">
+        <div class="blob w-96 h-96 bg-navy-100 -top-20 -left-20 opacity-40"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 scroll-reveal">
+                <div class="inline-flex items-center gap-3 mb-6">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-navy-600 to-navy-800 flex items-center justify-center shadow-lg">
+                        <i class="fa-solid fa-graduation-cap text-white text-xl"></i>
+                    </div>
+                    <span class="font-display font-bold text-2xl text-navy-800">I-STUDY</span>
+                </div>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-slate-900 mb-6">Plateforme de Formation en Pédiatrie</h2>
+                <p class="text-lg text-slate-500 max-w-2xl mx-auto">Des parcours de formation adaptés à chaque niveau d'études médicales</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Étudiants -->
+                <div class="group scroll-reveal" style="transition-delay: 0ms;">
+                    <div class="glass-card rounded-3xl p-8 h-full hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 border border-slate-100 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-medical-100 rounded-full -mr-16 -mt-16 opacity-50"></div>
+                        <div class="relative">
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-medical-400 to-medical-600 flex items-center justify-center mb-6 shadow-lg shadow-medical-200 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-user-graduate text-white text-2xl"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Étudiants en Médecine</h3>
+                            <div class="w-12 h-1 rounded-full bg-medical-400 mb-6"></div>
+                            <ul class="space-y-4">
+                                <li class="flex items-start gap-3">
+                                    <div class="w-6 h-6 rounded-lg bg-medical-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                        <i class="fa-solid fa-check text-medical-600 text-xs"></i>
+                                    </div>
+                                    <span class="text-slate-600 text-sm">Cours fondamentaux</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <div class="w-6 h-6 rounded-lg bg-medical-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                        <i class="fa-solid fa-check text-medical-600 text-xs"></i>
+                                    </div>
+                                    <span class="text-slate-600 text-sm">Banques de QCM</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <div class="w-6 h-6 rounded-lg bg-medical-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                        <i class="fa-solid fa-check text-medical-600 text-xs"></i>
+                                    </div>
+                                    <span class="text-slate-600 text-sm">Vidéos pédagogiques</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Internes -->
+                <div class="group scroll-reveal" style="transition-delay: 150ms;">
+                    <div class="glass-card rounded-3xl p-8 h-full hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 border border-slate-100 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-navy-100 rounded-full -mr-16 -mt-16 opacity-50"></div>
+                        <div class="relative">
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-navy-400 to-navy-600 flex items-center justify-center mb-6 shadow-lg shadow-navy-200 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-hospital-user text-white text-2xl"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Internes</h3>
+                            <div class="w-12 h-1 rounded-full bg-navy-400 mb-6"></div>
+                            <ul class="space-y-4">
+                                <li class="flex items-start gap-3">
+                                    <div class="w-6 h-6 rounded-lg bg-navy-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                        <i class="fa-solid fa-check text-navy-600 text-xs"></i>
+                                    </div>
+                                    <span class="text-slate-600 text-sm">Protocoles et ordonnances types</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <div class="w-6 h-6 rounded-lg bg-navy-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                        <i class="fa-solid fa-check text-navy-600 text-xs"></i>
+                                    </div>
+                                    <span class="text-slate-600 text-sm">Fiches pratiques</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <div class="w-6 h-6 rounded-lg bg-navy-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                        <i class="fa-solid fa-check text-navy-600 text-xs"></i>
+                                    </div>
+                                    <span class="text-slate-600 text-sm">Gestion des urgences pédiatriques</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Résidents -->
+                <div class="group scroll-reveal" style="transition-delay: 300ms;">
+                    <div class="glass-card rounded-3xl p-8 h-full hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 border border-slate-100 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-medical-100 rounded-full -mr-16 -mt-16 opacity-50"></div>
+                        <div class="relative">
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-medical-500 to-medical-700 flex items-center justify-center mb-6 shadow-lg shadow-medical-200 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-user-doctor text-white text-2xl"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Résidents</h3>
+                            <div class="w-12 h-1 rounded-full bg-medical-500 mb-6"></div>
+                            <ul class="space-y-4">
+                                <li class="flex items-start gap-3">
+                                    <div class="w-6 h-6 rounded-lg bg-medical-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                        <i class="fa-solid fa-check text-medical-600 text-xs"></i>
+                                    </div>
+                                    <span class="text-slate-600 text-sm">Conférences spécialisées</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <div class="w-6 h-6 rounded-lg bg-medical-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                        <i class="fa-solid fa-check text-medical-600 text-xs"></i>
+                                    </div>
+                                    <span class="text-slate-600 text-sm">Dossiers cliniques avancés</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <div class="w-6 h-6 rounded-lg bg-medical-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                        <i class="fa-solid fa-check text-medical-600 text-xs"></i>
+                                    </div>
+                                    <span class="text-slate-600 text-sm">Préparation aux examens de spécialité</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Sécurité Médicale -->
+    <section id="securite" class="py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-medical-800 via-medical-900 to-navy-900"></div>
+        <div class="blob w-96 h-96 bg-medical-400/10 top-0 right-0"></div>
+        <div class="blob w-80 h-80 bg-navy-400/10 bottom-0 left-0"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 scroll-reveal">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-white/10 text-medical-300 text-sm font-semibold mb-4 border border-white/10">Protection des Données</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white mb-6">Sécurité Médicale</h2>
+                <p class="text-xl text-white/60 max-w-2xl mx-auto">La protection de vos patients et de vos données est notre priorité absolue</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-16">
+                <div class="glass-card-dark rounded-3xl p-8 text-center hover:bg-white/10 transition-colors scroll-reveal">
+                    <div class="w-20 h-20 mx-auto rounded-2xl bg-medical-500/20 border border-medical-500/30 flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-user-shield text-medical-400 text-3xl"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Anonymisation automatique</h3>
+                    <p class="text-white/60 text-sm leading-relaxed">Toutes les données des patients sont automatiquement anonymisées avant tout partage sur la plateforme.</p>
+                </div>
+
+                <div class="glass-card-dark rounded-3xl p-8 text-center hover:bg-white/10 transition-colors scroll-reveal">
+                    <div class="w-20 h-20 mx-auto rounded-2xl bg-navy-500/20 border border-navy-500/30 flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-lock text-navy-400 text-3xl"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Accès réservé</h3>
+                    <p class="text-white/60 text-sm leading-relaxed">Accès strictement réservé aux professionnels de santé vérifiés et identifiés.</p>
+                </div>
+            </div>
+
+            <div class="text-center scroll-reveal">
+                <div class="inline-flex items-center gap-4 px-8 py-4 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm">
+                    <i class="fa-solid fa-quote-left text-medical-400 text-xl"></i>
+                    <span class="font-display font-bold text-2xl sm:text-3xl text-white">Partager Leur Expérience Clinique</span>
+                    <i class="fa-solid fa-quote-right text-medical-400 text-xl"></i>
+                </div>
+                <p class="text-white/40 text-sm mt-4">En toute sécurité et conformité médicale</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-white relative overflow-hidden">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center scroll-reveal">
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 mb-6">Prêt à révolutionner votre pratique ?</h2>
+            <p class="text-lg text-slate-500 mb-10 max-w-2xl mx-auto">Rejoignez la communauté Discut Med et accédez à tous nos outils dès aujourd'hui.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#" class="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-medical-600 to-medical-700 text-white font-semibold hover:shadow-xl hover:shadow-medical-200 transition-all hover:-translate-y-0.5">
+                    <i class="fa-brands fa-apple text-xl"></i>
+                    <span>Download on the App Store</span>
+                </a>
+                <a href="#" class="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-slate-900 text-white font-semibold hover:shadow-xl hover:shadow-slate-200 transition-all hover:-translate-y-0.5">
+                    <i class="fa-brands fa-google-play text-xl"></i>
+                    <span>Get it on Google Play</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <img src="logo.png" alt="Discut Med" class="h-9 w-auto object-contain">
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed">La Médecine Pédiatrique à l'Ère Digitale. Un écosystème numérique pour accompagner les pédiatres.</p>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-semibold text-white mb-6">Navigation</h4>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-slate-400 hover:text-medical-400 transition-colors text-sm">Accueil</a></li>
+                        <li><a href="#objectif" class="text-slate-400 hover:text-medical-400 transition-colors text-sm">Notre Objectif</a></li>
+                        <li><a href="#piliers" class="text-slate-400 hover:text-medical-400 transition-colors text-sm">Piliers</a></li>
+                        <li><a href="#istudy" class="text-slate-400 hover:text-medical-400 transition-colors text-sm">I-Study</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-semibold text-white mb-6">Légal</h4>
+                    <ul class="space-y-3">
+                        <li><a href="privacy.html" class="text-slate-400 hover:text-medical-400 transition-colors text-sm">Politique de Confidentialité</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-medical-400 transition-colors text-sm">Conditions d'utilisation</a></li>
+                        <li><a href="#securite" class="text-slate-400 hover:text-medical-400 transition-colors text-sm">Sécurité Médicale</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-semibold text-white mb-6">Contact</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-3 text-slate-400 text-sm">
+                            <i class="fa-solid fa-envelope text-medical-400 w-5"></i>
+                            info@Discutmed.com
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-400 text-sm">
+                            <i class="fa-solid fa-globe text-medical-400 w-5"></i>
+                            www.DiscutMed.com
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-400 text-sm">
+                            <i class="fa-solid fa-phone text-medical-400 w-5"></i>
+                            +213-555-444-133
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-800 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-slate-500 text-sm">© 2025 Discut Med. Tous droits réservés.</p>
+                <div class="flex items-center gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-medical-600 transition-colors">
+                        <i class="fa-brands fa-facebook-f text-sm"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-medical-600 transition-colors">
+                        <i class="fa-brands fa-instagram text-sm"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-medical-600 transition-colors">
+                        <i class="fa-brands fa-linkedin-in text-sm"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Screenshot Carousel Animation
+        (function() {
+            const wrapper = document.querySelector('.screenshot-wrapper');
+            if (!wrapper) return;
+            const images = wrapper.querySelectorAll('img');
+            let current = 0;
+            const total = images.length;
+
+            function showScreen(index) {
+                images.forEach((img, i) => {
+                    img.classList.toggle('active', i === index);
+                });
+            }
+
+            // Preload all images for smooth transitions
+            images.forEach(img => {
+                const preload = new Image();
+                preload.src = img.src;
+            });
+
+            setInterval(() => {
+                current = (current + 1) % total;
+                showScreen(current);
+            }, 4000);
+
+            // Show first screen immediately
+            showScreen(0);
+        })();
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Scroll reveal animation
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Politique de Confidentialité — Discut Med</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'medical': {
+                            50: '#ecfdf5', 100: '#d1fae5', 200: '#a7f3d0', 300: '#6ee7b7',
+                            400: '#34d399', 500: '#10b981', 600: '#059669', 700: '#047857',
+                            800: '#065f46', 900: '#064e3b',
+                        },
+                        'navy': {
+                            50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc',
+                            400: '#38bdf8', 500: '#0ea5e9', 600: '#0284c7', 700: '#0369a1',
+                            800: '#075985', 900: '#0c4a6e',
+                        }
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                        'display': ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass { background: rgba(255, 255, 255, 0.75); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.3); }
+        .glass-card { background: rgba(255, 255, 255, 0.65); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.4); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08); }
+        .gradient-hero { background: linear-gradient(135deg, #134e4a 0%, #115e59 40%, #0c4a6e 100%); }
+        .blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.4; z-index: 0; }
+        .article-card { transition: all 0.3s ease; }
+        .article-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 overflow-x-hidden">
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="index.html" class="flex items-center gap-3 group">
+                    <img src="logo.png" alt="Discut Med" class="h-9 w-auto object-contain group-hover:scale-105 transition-transform duration-300">
+                </a>
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="index.html" class="text-sm font-medium text-slate-600 hover:text-medical-600 transition-colors">Accueil</a>
+                    <a href="index.html#objectif" class="text-sm font-medium text-slate-600 hover:text-medical-600 transition-colors">Objectif</a>
+                    <a href="index.html#piliers" class="text-sm font-medium text-slate-600 hover:text-medical-600 transition-colors">Piliers</a>
+                    <a href="index.html#ia" class="text-sm font-medium text-slate-600 hover:text-medical-600 transition-colors">IA Médical</a>
+                    <a href="index.html#istudy" class="text-sm font-medium text-slate-600 hover:text-medical-600 transition-colors">I-Study</a>
+                    <a href="index.html#securite" class="text-sm font-medium text-slate-600 hover:text-medical-600 transition-colors">Sécurité</a>
+                </nav>
+                <div class="flex items-center gap-4">
+                    <a href="contact.html" class="hidden sm:inline-flex items-center px-5 py-2.5 rounded-full bg-medical-600 text-white text-sm font-semibold hover:bg-medical-700 transition-all shadow-lg shadow-medical-200">
+                        Contact
+                    </a>
+                    <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg hover:bg-slate-100 transition-colors">
+                        <i class="fa-solid fa-bars text-slate-700 text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden glass border-t border-slate-200">
+            <div class="px-4 py-4 space-y-3">
+                <a href="index.html" class="block px-4 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-medical-50 hover:text-medical-700">Accueil</a>
+                <a href="index.html#objectif" class="block px-4 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-medical-50 hover:text-medical-700">Objectif</a>
+                <a href="index.html#piliers" class="block px-4 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-medical-50 hover:text-medical-700">Piliers</a>
+                <a href="index.html#ia" class="block px-4 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-medical-50 hover:text-medical-700">IA Médical</a>
+                <a href="index.html#istudy" class="block px-4 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-medical-50 hover:text-medical-700">I-Study</a>
+                <a href="index.html#securite" class="block px-4 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-medical-50 hover:text-medical-700">Sécurité</a>
+                <a href="contact.html" class="block px-4 py-2 rounded-lg text-sm font-semibold text-medical-700 bg-medical-50">Contactez-nous</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="relative pt-32 pb-24 gradient-hero overflow-hidden">
+        <div class="blob w-96 h-96 bg-medical-400 top-0 -left-20 opacity-30"></div>
+        <div class="blob w-80 h-80 bg-navy-400 bottom-0 right-10 opacity-30"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <!-- Text Content -->
+                <div class="text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-white/90 text-sm font-medium mb-6">
+                        <i class="fa-solid fa-shield-halved text-medical-300"></i>
+                        Protection des Données
+                    </div>
+                    <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-white mb-6 leading-tight">Politique de<br><span class="text-medical-300">Confidentialité</span></h1>
+                    <p class="text-lg text-white/70 max-w-xl mx-auto lg:mx-0 leading-relaxed">Cette politique décrit comment Discut Med collecte, utilise et protège vos informations personnelles et médicales. Conforme aux exigences strictes de l'App Store d'Apple pour les applications médicales.</p>
+                    <div class="flex items-center gap-4 mt-6 justify-center lg:justify-start">
+                        <div class="flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/10 text-white/70 text-sm">
+                            <i class="fa-solid fa-check-circle text-medical-400"></i>
+                            Conforme App Store
+                        </div>
+                        <div class="flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/10 text-white/70 text-sm">
+                            <i class="fa-solid fa-lock text-medical-400"></i>
+                            Anonymisation garantie
+                        </div>
+                    </div>
+                    <p class="text-white/40 text-sm mt-6">Dernière mise à jour : 1er mai 2025</p>
+                </div>
+
+                <!-- Premium Visual: Floating Security Cards -->
+                <div class="relative hidden lg:flex justify-center items-center">
+                    <!-- Central Shield -->
+                    <div class="relative w-72 h-80">
+                        <!-- Glow layers -->
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 rounded-full bg-medical-400/20 blur-3xl"></div>
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 rounded-full bg-navy-400/20 blur-2xl"></div>
+
+                        <!-- Main Shield Card -->
+                        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-52 glass-card-dark rounded-3xl p-6 border border-white/15 shadow-2xl animate-float" style="animation-delay: 0s;">
+                            <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-medical-400 to-medical-600 flex items-center justify-center mb-4 shadow-lg shadow-medical-500/30">
+                                <i class="fa-solid fa-shield-halved text-white text-2xl"></i>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-white font-display font-bold text-sm mb-1">Sécurité Médicale</div>
+                                <div class="text-white/50 text-[10px]">Protection maximale</div>
+                            </div>
+                            <div class="mt-4 flex items-center justify-center gap-1">
+                                <div class="w-8 h-1.5 rounded-full bg-medical-400"></div>
+                                <div class="w-8 h-1.5 rounded-full bg-medical-400"></div>
+                                <div class="w-8 h-1.5 rounded-full bg-medical-400/30"></div>
+                            </div>
+                        </div>
+
+                        <!-- Floating Card: Anonymisation -->
+                        <div class="absolute bottom-8 -left-4 w-44 glass-card-dark rounded-2xl p-4 border border-white/10 shadow-xl animate-float" style="animation-delay: 1.2s;">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-navy-500/20 flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-user-secret text-navy-400 text-sm"></i>
+                                </div>
+                                <div>
+                                    <div class="text-white text-xs font-semibold">Anonymisation</div>
+                                    <div class="text-white/40 text-[9px]">Auto. des patients</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Floating Card: Accès Réservé -->
+                        <div class="absolute bottom-16 -right-4 w-44 glass-card-dark rounded-2xl p-4 border border-white/10 shadow-xl animate-float" style="animation-delay: 0.6s;">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-medical-500/20 flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-user-lock text-medical-400 text-sm"></i>
+                                </div>
+                                <div>
+                                    <div class="text-white text-xs font-semibold">Accès Réservé</div>
+                                    <div class="text-white/40 text-[9px]">Pros. de santé</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Floating Badge: Chiffrement -->
+                        <div class="absolute top-20 -right-6 w-36 glass-card-dark rounded-xl p-3 border border-white/10 shadow-lg animate-float" style="animation-delay: 1.8s;">
+                            <div class="flex items-center gap-2">
+                                <div class="w-7 h-7 rounded-lg bg-medical-500/20 flex items-center justify-center">
+                                    <i class="fa-solid fa-key text-medical-400 text-[10px]"></i>
+                                </div>
+                                <div class="text-white text-[10px] font-medium">AES-256</div>
+                            </div>
+                        </div>
+
+                        <!-- Floating Badge: TLS -->
+                        <div class="absolute top-24 -left-6 w-36 glass-card-dark rounded-xl p-3 border border-white/10 shadow-lg animate-float" style="animation-delay: 2.4s;">
+                            <div class="flex items-center gap-2">
+                                <div class="w-7 h-7 rounded-lg bg-navy-500/20 flex items-center justify-center">
+                                    <i class="fa-solid fa-lock text-navy-400 text-[10px]"></i>
+                                </div>
+                                <div class="text-white text-[10px] font-medium">TLS 1.3</div>
+                            </div>
+                        </div>
+
+                        <!-- Orbiting dots -->
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 border border-white/5 rounded-full"></div>
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 border border-white/5 rounded-full animate-spin" style="animation-duration: 20s;">
+                            <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-medical-400/60"></div>
+                        </div>
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 border border-white/5 rounded-full animate-spin" style="animation-duration: 15s; animation-direction: reverse;">
+                            <div class="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-2 h-2 rounded-full bg-navy-400/60"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-0 left-0 right-0">
+            <svg viewBox="0 0 1440 80" fill="none"><path d="M0 80L60 70C120 60 240 40 360 30C480 20 600 20 720 25C840 30 960 40 1080 45C1200 50 1320 50 1380 50L1440 50V80H1380C1320 80 1200 80 1080 80C960 80 840 80 720 80C600 80 480 80 360 80C240 80 120 80 60 80H0Z" fill="#f8fafc"/></svg>
+        </div>
+    </section>
+
+    <!-- Content -->
+    <section class="py-16 bg-slate-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Article 1 -->
+            <article class="glass-card rounded-3xl p-8 mb-8 article-card">
+                <div class="flex items-start gap-4 mb-4">
+                    <div class="w-12 h-12 rounded-xl bg-medical-100 flex items-center justify-center flex-shrink-0">
+                        <span class="font-display font-bold text-medical-700">01</span>
+                    </div>
+                    <div>
+                        <h2 class="font-display font-bold text-xl text-slate-900 mb-2">Introduction et Champ d'Application</h2>
+                        <p class="text-slate-500 text-sm">Préambule légal</p>
+                    </div>
+                </div>
+                <div class="pl-16 text-slate-600 leading-relaxed space-y-4">
+                    <p>Discut Med (ci-après « l'Application ») est une application médicale destinée exclusivement aux professionnels de santé. La présente politique de confidentialité régit la collecte, l'utilisation, le stockage et la protection de vos données personnelles et médicales lors de l'utilisation de nos services.</p>
+                    <p>En utilisant Discut Med, vous acceptez les termes de cette politique de confidentialité. Si vous n'acceptez pas ces termes, veuillez ne pas utiliser l'Application.</p>
+                    <p>Cette politique est conforme aux exigences strictes de l'App Store d'Apple concernant les applications médicales, ainsi qu'aux réglementations applicables en matière de protection des données de santé.</p>
+                </div>
+            </article>
+
+            <!-- Article 2 -->
+            <article class="glass-card rounded-3xl p-8 mb-8 article-card">
+                <div class="flex items-start gap-4 mb-4">
+                    <div class="w-12 h-12 rounded-xl bg-navy-100 flex items-center justify-center flex-shrink-0">
+                        <span class="font-display font-bold text-navy-700">02</span>
+                    </div>
+                    <div>
+                        <h2 class="font-display font-bold text-xl text-slate-900 mb-2">Données Collectées</h2>
+                        <p class="text-slate-500 text-sm">Types d'informations traitées</p>
+                    </div>
+                </div>
+                <div class="pl-16 text-slate-600 leading-relaxed space-y-4">
+                    <p>Nous collectons les catégories de données suivantes :</p>
+                    <ul class="space-y-2 list-disc list-inside">
+                        <li><strong>Données d'identification professionnelle</strong> : nom, prénom, numéro d'ordre des médecins, spécialité, établissement de rattachement.</li>
+                        <li><strong>Données de contact</strong> : adresse email professionnelle, numéro de téléphone.</li>
+                        <li><strong>Données médicales partagées</strong> : cas cliniques, images médicales, discussions thérapeutiques, avis de confrères.</li>
+                        <li><strong>Données d'utilisation</strong> : historique de navigation, interactions avec l'application, préférences.</li>
+                        <li><strong>Données techniques</strong> : adresse IP, type d'appareil, système d'exploitation, identifiants uniques de l'appareil.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- Article 3 - Sécurité Médicale -->
+            <article class="glass-card rounded-3xl p-8 mb-8 article-card border-2 border-medical-200">
+                <div class="flex items-start gap-4 mb-4">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-medical-500 to-medical-600 flex items-center justify-center flex-shrink-0 shadow-lg">
+                        <i class="fa-solid fa-user-shield text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-display font-bold text-xl text-slate-900 mb-2">Sécurité Médicale — Anonymisation Automatique</h2>
+                        <p class="text-medical-600 text-sm font-semibold">Article prioritaire — Conformité App Store</p>
+                    </div>
+                </div>
+                <div class="pl-16 text-slate-600 leading-relaxed space-y-4">
+                    <div class="p-4 rounded-xl bg-medical-50 border border-medical-200">
+                        <p class="font-semibold text-medical-800 mb-2"><i class="fa-solid fa-triangle-exclamation mr-2"></i>Engagement fondamental</p>
+                        <p>La protection des données des patients est notre priorité absolue. Toute donnée médicale partagée sur la plateforme fait l'objet d'un processus d'<strong>anonymisation automatique rigoureuse</strong> avant toute publication ou partage.</p>
+                    </div>
+                    <p><strong>3.1 Processus d'anonymisation automatique</strong></p>
+                    <p>Toutes les images médicales, cas cliniques et données patients soumises sur Discut Med sont soumises à un processus d'anonymisation automatique qui supprime ou masque :</p>
+                    <ul class="space-y-2 list-disc list-inside">
+                        <li>Les noms et prénoms des patients</li>
+                        <li>Les dates de naissance exactes (remplacées par l'âge approximatif)</li>
+                        <li>Les numéros de sécurité sociale et identifiants patients</li>
+                        <li>Les métadonnées EXIF des images médicales</li>
+                        <li>Toute information permettant d'identifier directement ou indirectement un patient</li>
+                    </ul>
+                    <p><strong>3.2 Vérification pré-publication</strong></p>
+                    <p>Avant toute publication, chaque contenu médical est analysé par nos algorithmes de détection d'informations d'identification personnelle (PII) pour garantir l'absence totale de données identifiables.</p>
+                    <p><strong>3.3 Responsabilité de l'utilisateur</strong></p>
+                    <p>Malgré nos systèmes automatisés, l'utilisateur reste responsable de s'assurer que les informations partagées ne permettent pas d'identifier un patient. En cas de doute, nous recommandons de ne pas publier le contenu.</p>
+                </div>
+            </article>
+
+            <!-- Article 4 -->
+            <article class="glass-card rounded-3xl p-8 mb-8 article-card">
+                <div class="flex items-start gap-4 mb-4">
+                    <div class="w-12 h-12 rounded-xl bg-medical-100 flex items-center justify-center flex-shrink-0">
+                        <span class="font-display font-bold text-medical-700">04</span>
+                    </div>
+                    <div>
+                        <h2 class="font-display font-bold text-xl text-slate-900 mb-2">Accès Réservé aux Professionnels de Santé</h2>
+                        <p class="text-slate-500 text-sm">Vérification et authentification</p>
+                    </div>
+                </div>
+                <div class="pl-16 text-slate-600 leading-relaxed space-y-4">
+                    <p>L'accès à Discut Med est strictement réservé aux professionnels de santé. Pour garantir cette restriction :</p>
+                    <ul class="space-y-2 list-disc list-inside">
+                        <li><strong>Vérification d'identité</strong> : chaque utilisateur doit fournir une preuve de son statut de professionnel de santé (carte professionnelle, inscription à l'ordre des médecins).</li>
+                        <li><strong>Validation manuelle</strong> : notre équipe examine chaque demande d'inscription avant approbation.</li>
+                        <li><strong>Authentification forte</strong> : connexion sécurisée avec vérification en deux étapes recommandée.</li>
+                        <li><strong>Révocation d'accès</strong> : tout compte non conforme ou inactif peut être suspendu sans préavis.</li>
+                    </ul>
+                    <p>Cette restriction vise à garantir un environnement professionnel sécurisé et conforme aux normes médicales.</p>
+                </div>
+            </article>
+
+            <!-- Article 5 -->
+            <article class="glass-card rounded-3xl p-8 mb-8 article-card">
+                <div class="flex items-start gap-4 mb-4">
+                    <div class="w-12 h-12 rounded-xl bg-navy-100 flex items-center justify-center flex-shrink-0">
+                        <span class="font-display font-bold text-navy-700">05</span>
+                    </div>
+                    <div>
+                        <h2 class="font-display font-bold text-xl text-slate-900 mb-2">Stockage et Sécurité des Données</h2>
+                        <p class="text-slate-500 text-sm">Mesures de protection techniques</p>
+                    </div>
+                </div>
+                <div class="pl-16 text-slate-600 leading-relaxed space-y-4">
+                    <p>Nous mettons en œuvre des mesures de sécurité techniques et organisationnelles de niveau industriel :</p>
+                    <ul class="space-y-2 list-disc list-inside">
+                        <li><strong>Chiffrement</strong> : toutes les données sont chiffrées en transit (TLS 1.3) et au repos (AES-256).</li>
+                        <li><strong>Serveurs sécurisés</strong> : hébergement sur des infrastructures cloud certifiées (ISO 27001, SOC 2).</li>
+                        <li><strong>Sauvegardes</strong> : sauvegardes automatiques et régulières avec test de restauration.</li>
+                        <li><strong>Journalisation</strong> : traçabilité complète des accès et modifications des données.</li>
+                        <li><strong>Tests de sécurité</strong> : audits de sécurité réguliers et tests d'intrusion annuels.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- Article 6 -->
+            <article class="glass-card rounded-3xl p-8 mb-8 article-card">
+                <div class="flex items-start gap-4 mb-4">
+                    <div class="w-12 h-12 rounded-xl bg-medical-100 flex items-center justify-center flex-shrink-0">
+                        <span class="font-display font-bold text-medical-700">06</span>
+                    </div>
+                    <div>
+                        <h2 class="font-display font-bold text-xl text-slate-900 mb-2">Utilisation des Données</h2>
+                        <p class="text-slate-500 text-sm">Finalités du traitement</p>
+                    </div>
+                </div>
+                <div class="pl-16 text-slate-600 leading-relaxed space-y-4">
+                    <p>Vos données sont utilisées exclusivement pour les finalités suivantes :</p>
+                    <ul class="space-y-2 list-disc list-inside">
+                        <li>Fournir et améliorer les services de l'Application</li>
+                        <li>Authentifier votre identité professionnelle</li>
+                        <li>Faciliter le partage de connaissances médicales entre pairs</li>
+                        <li>Personnaliser votre expérience utilisateur</li>
+                        <li>Vous informer des mises à jour et nouvelles fonctionnalités</li>
+                        <li>Assurer la conformité réglementaire et la sécurité</li>
+                    </ul>
+                    <p><strong>Nous ne vendons jamais vos données personnelles</strong> à des tiers. Nous ne partageons vos données qu'avec votre consentement explicite ou lorsque la loi l'exige.</p>
+                </div>
+            </article>
+
+            <!-- Article 7 -->
+            <article class="glass-card rounded-3xl p-8 mb-8 article-card">
+                <div class="flex items-start gap-4 mb-4">
+                    <div class="w-12 h-12 rounded-xl bg-navy-100 flex items-center justify-center flex-shrink-0">
+                        <span class="font-display font-bold text-navy-700">07</span>
+                    </div>
+                    <div>
+                        <h2 class="font-display font-bold text-xl text-slate-900 mb-2">Données de Santé et Réglementations</h2>
+                        <p class="text-slate-500 text-sm">Conformité légale</p>
+                    </div>
+                </div>
+                <div class="pl-16 text-slate-600 leading-relaxed space-y-4">
+                    <p>En tant qu'application médicale, Discut Med traite des données de santé sensibles. Nous nous engageons à :</p>
+                    <ul class="space-y-2 list-disc list-inside">
+                        <li>Respecter la confidentialité médicale et le secret professionnel</li>
+                        <li>Conformer nos pratiques aux réglementations locales et internationales applicables</li>
+                        <li>Obtenir le consentement explicite pour tout traitement de données de santé</li>
+                        <li>Mettre en place une déclaration auprès des autorités compétentes lorsque requis</li>
+                        <li>Maintenir une documentation complète des traitements de données</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- Article 8 -->
+            <article class="glass-card rounded-3xl p-8 mb-8 article-card">
+                <div class="flex items-start gap-4 mb-4">
+                    <div class="w-12 h-12 rounded-xl bg-medical-100 flex items-center justify-center flex-shrink-0">
+                        <span class="font-display font-bold text-medical-700">08</span>
+                    </div>
+                    <div>
+                        <h2 class="font-display font-bold text-xl text-slate-900 mb-2">Vos Droits</h2>
+                        <p class="text-slate-500 text-sm">Contrôle de vos données</p>
+                    </div>
+                </div>
+                <div class="pl-16 text-slate-600 leading-relaxed space-y-4">
+                    <p>Vous disposez des droits suivants concernant vos données personnelles :</p>
+                    <ul class="space-y-2 list-disc list-inside">
+                        <li><strong>Droit d'accès</strong> : obtenir une copie de vos données personnelles</li>
+                        <li><strong>Droit de rectification</strong> : corriger des données inexactes</li>
+                        <li><strong>Droit à l'effacement</strong> : demander la suppression de vos données</li>
+                        <li><strong>Droit à la portabilité</strong> : récupérer vos données dans un format structuré</li>
+                        <li><strong>Droit d'opposition</strong> : vous opposer au traitement de vos données</li>
+                        <li><strong>Droit de limitation</strong> : restreindre temporairement le traitement</li>
+                    </ul>
+                    <p>Pour exercer ces droits, contactez-nous à l'adresse : <a href="mailto:info@Discutmed.com" class="text-medical-600 hover:underline font-medium">info@Discutmed.com</a></p>
+                </div>
+            </article>
+
+            <!-- Article 9 -->
+            <article class="glass-card rounded-3xl p-8 mb-8 article-card">
+                <div class="flex items-start gap-4 mb-4">
+                    <div class="w-12 h-12 rounded-xl bg-navy-100 flex items-center justify-center flex-shrink-0">
+                        <span class="font-display font-bold text-navy-700">09</span>
+                    </div>
+                    <div>
+                        <h2 class="font-display font-bold text-xl text-slate-900 mb-2">Cookies et Technologies de Suivi</h2>
+                        <p class="text-slate-500 text-sm">Transparence sur les traceurs</p>
+                    </div>
+                </div>
+                <div class="pl-16 text-slate-600 leading-relaxed space-y-4">
+                    <p>Discut Med utilise des cookies et technologies similaires pour :</p>
+                    <ul class="space-y-2 list-disc list-inside">
+                        <li>Assurer le fonctionnement technique de l'Application</li>
+                        <li>Mémoriser vos préférences de connexion</li>
+                        <li>Analyser l'utilisation de l'Application pour l'améliorer</li>
+                        <li>Assurer la sécurité et prévenir la fraude</li>
+                    </ul>
+                    <p>Vous pouvez gérer vos préférences de cookies dans les paramètres de votre appareil ou navigateur.</p>
+                </div>
+            </article>
+
+            <!-- Article 10 -->
+            <article class="glass-card rounded-3xl p-8 mb-8 article-card">
+                <div class="flex items-start gap-4 mb-4">
+                    <div class="w-12 h-12 rounded-xl bg-medical-100 flex items-center justify-center flex-shrink-0">
+                        <span class="font-display font-bold text-medical-700">10</span>
+                    </div>
+                    <div>
+                        <h2 class="font-display font-bold text-xl text-slate-900 mb-2">Modifications de la Politique</h2>
+                        <p class="text-slate-500 text-sm">Mises à jour</p>
+                    </div>
+                </div>
+                <div class="pl-16 text-slate-600 leading-relaxed space-y-4">
+                    <p>Nous nous réservons le droit de modifier cette politique de confidentialité à tout moment. Toute modification sera publiée sur cette page avec la date de mise à jour. Nous vous encourageons à consulter régulièrement cette page.</p>
+                    <p>En cas de modification substantielle, nous vous en informerons par email ou via une notification dans l'Application.</p>
+                </div>
+            </article>
+
+            <!-- Contact -->
+            <div class="glass-card rounded-3xl p-8 text-center border-2 border-medical-200">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-medical-500 to-medical-600 flex items-center justify-center mb-6 shadow-lg">
+                    <i class="fa-solid fa-envelope text-white text-2xl"></i>
+                </div>
+                <h3 class="font-display font-bold text-xl text-slate-900 mb-3">Contactez-nous</h3>
+                <p class="text-slate-500 mb-6">Pour toute question concernant cette politique de confidentialité ou vos données personnelles :</p>
+                <a href="mailto:info@Discutmed.com" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-medical-600 text-white font-semibold hover:bg-medical-700 transition-colors shadow-lg shadow-medical-200">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    info@Discutmed.com
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <img src="logo.png" alt="Discut Med" class="h-9 w-auto object-contain">
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed">La Médecine Pédiatrique à l'Ère Digitale.</p>
+                </div>
+                <div>
+                    <h4 class="font-display font-semibold text-white mb-6">Navigation</h4>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-slate-400 hover:text-medical-400 transition-colors text-sm">Accueil</a></li>
+                        <li><a href="index.html#objectif" class="text-slate-400 hover:text-medical-400 transition-colors text-sm">Notre Objectif</a></li>
+                        <li><a href="index.html#piliers" class="text-slate-400 hover:text-medical-400 transition-colors text-sm">Piliers</a></li>
+                        <li><a href="index.html#istudy" class="text-slate-400 hover:text-medical-400 transition-colors text-sm">I-Study</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-display font-semibold text-white mb-6">Légal</h4>
+                    <ul class="space-y-3">
+                        <li><a href="privacy.html" class="text-slate-400 hover:text-medical-400 transition-colors text-sm">Politique de Confidentialité</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-medical-400 transition-colors text-sm">Conditions d'utilisation</a></li>
+                        <li><a href="index.html#securite" class="text-slate-400 hover:text-medical-400 transition-colors text-sm">Sécurité Médicale</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-display font-semibold text-white mb-6">Contact</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-3 text-slate-400 text-sm"><i class="fa-solid fa-envelope text-medical-400 w-5"></i>info@Discutmed.com</li>
+                        <li class="flex items-center gap-3 text-slate-400 text-sm"><i class="fa-solid fa-globe text-medical-400 w-5"></i>www.DiscutMed.com</li>
+                        <li class="flex items-center gap-3 text-slate-400 text-sm"><i class="fa-solid fa-phone text-medical-400 w-5"></i>+213-555-444-133</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-slate-500 text-sm">© 2025 Discut Med. Tous droits réservés.</p>
+                <div class="flex items-center gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-medical-600 transition-colors"><i class="fa-brands fa-facebook-f text-sm"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-medical-600 transition-colors"><i class="fa-brands fa-instagram text-sm"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-medical-600 transition-colors"><i class="fa-brands fa-linkedin-in text-sm"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); });
+        mobileMenu.querySelectorAll('a').forEach(link => { link.addEventListener('click', () => { mobileMenu.classList.add('hidden'); }); });
+    </script>
+</body>
+</html>
